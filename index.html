@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProPet | Cuidado Veterinario Premium & Adopción Responsable 🐾</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --primary-light: #EFF6FF;
+            --accent: #06B6D4;
+            --accent2: #F97316;
+            --dark: #0F172A;
+            --dark2: #1E293B;
+            --light: #F8FAFC;
+            --muted: #64748B;
+            --white: #ffffff;
+            --success: #10B981;
+            --card-radius: 20px;
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #1E293B;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ===================== NAVBAR ===================== */
+        .navbar {
+            padding: 14px 0;
+            transition: var(--transition);
+            background: rgba(255,255,255,0.97) !important;
+            backdrop-filter: blur(10px);
+        }
+        .navbar-brand { font-weight: 800; letter-spacing: -0.5px; font-size: 1.5rem; }
+        .logo-icon { font-size: 1.8rem; }
+        .nav-link {
+            font-weight: 500;
+            color: #475569 !important;
+            padding: 8px 15px !important;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-size: 0.92rem;
+        }
+        .nav-link:hover { color: var(--primary) !important; background: rgba(37,99,235,0.07); }
+        .nav-link.active { color: var(--primary) !important; }
+
+        /* ===================== HERO ===================== */
+        .hero-section {
+            min-height: 92vh;
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #1D4ED8 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+        }
+
+        /* Animated background blobs */
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            animation: blobFloat 8s ease-in-out infinite;
+        }
+        .hero-blob-1 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, #06B6D4, transparent);
+            top: -200px; right: -100px;
+            animation-delay: 0s;
+        }
+        .hero-blob-2 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #F97316, transparent);
+            bottom: -100px; left: 200px;
+            animation-delay: 3s;
+        }
+        @keyframes blobFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        /* Floating pet images in hero */
+        .hero-pets {
+            position: absolute;
+            right: 0; top: 0; bottom: 0;
+            width: 55%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-pet-img {
+            position: absolute;
+            border-radius: 30px;
+            object-fit: cover;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            border: 4px solid rgba(255,255,255,0.15);
+        }
+        .hero-pet-dog {
+            width: 320px; height: 420px;
+            right: 120px; top: 50%;
+            transform: translateY(-50%) rotate(2deg);
+            animation: petFloat 6s ease-in-out infinite;
+        }
+        .hero-pet-cat {
+            width: 240px; height: 300px;
+            right: 30px; top: 50%;
+            transform: translateY(-30%) rotate(-3deg);
+            animation: petFloat 6s ease-in-out infinite;
+            animation-delay: 1.5s;
+            border-radius: 24px;
+        }
+        @keyframes petFloat {
+            0%, 100% { transform: translateY(-50%) rotate(2deg); }
+            50% { transform: translateY(calc(-50% - 15px)) rotate(2deg); }
+        }
+        .hero-pet-cat { 
+            animation-name: petFloatCat; 
+        }
+        @keyframes petFloatCat {
+            0%, 100% { transform: translateY(-30%) rotate(-3deg); }
+            50% { transform: translateY(calc(-30% - 15px)) rotate(-3deg); }
+        }
+
+        /* Paw print decorations */
+        .paw-decor {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.15;
+            animation: pawFloat 4s ease-in-out infinite;
+            color: white;
+        }
+        @keyframes pawFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+            50% { transform: translateY(-10px) rotate(10deg); opacity: 0.3; }
+        }
+
+        /* Floating badge on hero */
+        .hero-badge-float {
+            position: absolute;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 16px;
+            padding: 12px 20px;
+            color: white;
+            font-size: 0.82rem;
+            font-weight: 600;
+            animation: badgeFloat 5s ease-in-out infinite;
+            white-space: nowrap;
+        }
+        .hero-badge-1 { right: 60px; top: 25%; animation-delay: 0.5s; }
+        .hero-badge-2 { right: 350px; bottom: 22%; animation-delay: 2s; }
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ===================== STATS ===================== */
+        .stats-bar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-bar::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -10%;
+            width: 120%; height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+        }
+        .stat-card { position: relative; z-index: 1; }
+        .stat-icon-wrap {
+            width: 60px; height: 60px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 12px;
+            transition: var(--transition);
+        }
+        .stat-card:hover .stat-icon-wrap {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* ===================== SERVICES ===================== */
+        .service-img-wrap {
+            height: 200px;
+            overflow: hidden;
+            border-radius: 16px 16px 0 0;
+            position: relative;
+        }
+        .service-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .service-card-new:hover .service-img { transform: scale(1.08); }
+        .service-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 80px;
+            background: linear-gradient(to top, rgba(15,23,42,0.7), transparent);
+        }
+        .service-card-new {
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            border: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        }
+        .service-card-new:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37,99,235,0.15);
+        }
+        .service-card-new.featured-service {
+            background: linear-gradient(135deg, var(--primary) 0%, #1E40AF 100%);
+        }
+        .service-card-new.featured-service .service-img-wrap { border-radius: 16px 16px 0 0; }
+        .service-body { padding: 24px; }
+        .icon-chip {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 48px; height: 48px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 14px;
+            margin-bottom: 14px;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+        .service-card-new.featured-service .icon-chip {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        .service-card-new:hover .icon-chip { transform: rotate(10deg) scale(1.1); }
+
+        /* ===================== ADOPTION ===================== */
+        .adopcion-card {
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            background: var(--white);
+            transition: var(--transition);
+            border: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        }
+        .adopcion-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(37,99,235,0.18);
+        }
+        .adopcion-img-wrapper {
+            height: 260px;
+            overflow: hidden;
+            position: relative;
+        }
+        .adopcion-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .adopcion-card:hover .adopcion-img { transform: scale(1.08); }
+        .adopcion-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 100px;
+            background: linear-gradient(to top, rgba(15,23,42,0.65), transparent);
+        }
+        .pet-badge {
+            position: absolute;
+            top: 14px; left: 14px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .pet-status-badge {
+            position: absolute;
+            top: 14px; right: 14px;
+            background: var(--success);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .pet-name-over {
+            position: absolute;
+            bottom: 14px; left: 16px;
+            color: white;
+            font-weight: 800;
+            font-size: 1.4rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        /* ===================== PLANS ===================== */
+        .plan-card {
+            border-radius: var(--card-radius);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        .plan-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+        }
+        .plan-card.featured {
+            background: linear-gradient(135deg, var(--primary) 0%, #1E40AF 100%) !important;
+            transform: scale(1.04);
+            border: none;
+        }
+        .plan-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+        .plan-icon {
+            width: 56px; height: 56px;
+            background: var(--primary-light);
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 16px;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        .plan-card.featured .plan-icon { background: rgba(255,255,255,0.2); color: white; }
+
+        /* ===================== SECTION DIVIDER ===================== */
+        .section-label {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .accent-line {
+            width: 50px; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            margin: 14px auto 0;
+        }
+
+        /* ===================== FOOTER ===================== */
+        .footer-dark {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        }
+        .social-item {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            transition: var(--transition);
+            text-decoration: none;
+            color: white;
+        }
+        .social-item:hover {
+            background: var(--primary);
+            transform: translateY(-4px);
+            color: white;
+        }
+        .hover-link {
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .hover-link:hover { color: var(--primary) !important; padding-left: 6px; }
+
+        /* ===================== WHATSAPP ===================== */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px; height: 60px;
+            bottom: 30px; right: 30px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+            z-index: 1000;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .whatsapp-float:hover {
+            background: #128c7e;
+            transform: scale(1.12) rotate(10deg);
+            color: white;
+        }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.6); }
+            70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        /* ===================== MISC ===================== */
+        .py-6 { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+        .form-control, .form-select {
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #E2E8F0;
+            transition: var(--transition);
+            font-size: 0.93rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+        }
+        .rounded-4 { border-radius: 20px !important; }
+        .btn { font-weight: 600; letter-spacing: 0.2px; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1E3A8A 100%);
+            box-shadow: 0 6px 20px rgba(37,99,235,0.45);
+            transform: translateY(-2px);
+        }
+
+        /* FAQ */
+        .accordion-item { border: none; border-bottom: 1px solid #E2E8F0; }
+        .accordion-item:last-child { border-bottom: none; }
+        .accordion-button { 
+            box-shadow: none !important; 
+            background: white !important; 
+            color: var(--dark) !important;
+            font-weight: 600;
+        }
+        .accordion-button:not(.collapsed) { color: var(--primary) !important; }
+
+        /* Contact icons */
+        .contact-icon-wrap {
+            width: 52px; height: 52px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 991px) {
+            .hero-pets { display: none; }
+            .hero-section { min-height: 70vh; padding: 100px 0 60px; }
+        }
+
+        /* Text strike */
+        .text-strike { text-decoration: line-through; }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #60A5FA, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/18296023577" class="whatsapp-float pulse" target="_blank" title="Contáctanos por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="#">
+                <span class="logo-icon">🐾</span>
+                <span>ProPet</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#adopcion">Adopción</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#planes">Planes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">Preguntas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary rounded-pill px-4 py-2" href="#contacto">Cita Online</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <header id="inicio" class="hero-section text-white">
+        <!-- Animated blobs -->
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+
+        <!-- Paw decorations -->
+        <span class="paw-decor" style="top:15%;left:8%;animation-delay:0s;font-size:2rem;">🐾</span>
+        <span class="paw-decor" style="top:70%;left:5%;animation-delay:1.2s;font-size:1.2rem;">🐾</span>
+        <span class="paw-decor" style="top:40%;left:45%;animation-delay:2.5s;font-size:1rem;">🐾</span>
+
+        <!-- Pet images floating on the right -->
+        <div class="hero-pets">
+            <!-- Dog image -->
+            <img 
+                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=85&fit=crop"
+                alt="Perro feliz"
+                class="hero-pet-img hero-pet-dog"
+            >
+            <!-- Cat image -->
+            <img 
+                src="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?w=500&q=85&fit=crop"
+                alt="Gato adorable"
+                class="hero-pet-img hero-pet-cat"
+            >
+            <!-- Floating badges -->
+            <div class="hero-badge-float hero-badge-1">
+                🐶 &nbsp;15,000+ Mascotas Felices
+            </div>
+            <div class="hero-badge-float hero-badge-2">
+                ❤️ &nbsp;Adopciones Exitosas
+            </div>
+        </div>
+
+        <div class="container position-relative" style="z-index:2;">
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="900">
+                    <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold mb-4 d-inline-block" style="font-size:0.78rem;letter-spacing:0.5px;">
+                        🏥 Veterinaria de Confianza desde 2014
+                    </span>
+                    <h1 class="display-3 fw-bold mb-4 lh-sm">
+                        Cuidado experto,<br>
+                        <span class="gradient-text">amor incondicional.</span>
+                    </h1>
+                    <p class="lead mb-5 text-white-75" style="opacity:0.85;max-width:480px;">
+                        Medicina veterinaria de vanguardia, atención con calidez y un hogar lleno de amor para quienes más lo necesitan.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#servicios" class="btn btn-white btn-lg rounded-pill px-5 fw-bold text-primary shadow" style="background:white;">
+                            Nuestros Servicios
+                        </a>
+                        <a href="#adopcion" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold">
+                            Adopta un Amigo 🐾
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== STATS ===================== -->
+    <section class="stats-bar py-5 text-white">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap"><i class="fas fa-dog fa-lg"></i></div>
+                        <h2 class="fw-bold mb-1 counter" data-target="15000">0</h2>
+                        <p class="mb-0 text-white-50 small">Mascotas Felices</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap"><i class="fas fa-user-md fa-lg"></i></div>
+                        <h2 class="fw-bold mb-1 counter" data-target="12">0</h2>
+                        <p class="mb-0 text-white-50 small">Especialistas</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap"><i class="fas fa-clock fa-lg"></i></div>
+                        <h2 class="fw-bold mb-1 counter" data-target="24">0</h2>
+                        <p class="mb-0 text-white-50 small">Horas de Emergencia</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap"><i class="fas fa-heart fa-lg"></i></div>
+                        <h2 class="fw-bold mb-1">100%</h2>
+                        <p class="mb-0 text-white-50 small">Compromiso</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SERVICIOS ===================== -->
+    <section id="servicios" class="py-6 bg-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-label">Nuestra Expertise</span>
+                <h2 class="display-5 fw-bold mt-2">Servicios Integrales</h2>
+                <div class="accent-line"></div>
+            </div>
+            <div class="row g-4">
+                <!-- Card 1: Consulta General -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card service-card-new h-100">
+                        <div class="service-img-wrap">
+                            <img 
+                                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=85&fit=crop" 
+                                alt="Consulta veterinaria"
+                                class="service-img"
+                            >
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-body">
+                            <div class="icon-chip"><i class="fas fa-stethoscope"></i></div>
+                            <h4 class="fw-bold mb-2">Consulta General</h4>
+                            <p class="text-muted mb-0" style="font-size:0.92rem;">Diagnósticos avanzados, chequeos preventivos y medicina interna para una vida larga y feliz de tu compañero.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2: Laboratorio (featured) -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card service-card-new featured-service h-100 text-white">
+                        <div class="service-img-wrap">
+                            <img 
+                                src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=600&q=85&fit=crop" 
+                                alt="Laboratorio veterinario"
+                                class="service-img"
+                            >
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-body">
+                            <div class="icon-chip"><i class="fas fa-microscope"></i></div>
+                            <h4 class="fw-bold mb-2 text-white">Laboratorio</h4>
+                            <p class="mb-0 text-white" style="opacity:0.85;font-size:0.92rem;">Resultados rápidos y precisos gracias a nuestro equipamiento de última generación dentro de la clínica.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3: Ortopedia -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card service-card-new h-100">
+                        <div class="service-img-wrap">
+                            <img 
+                                src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=85&fit=crop" 
+                                alt="Ortopedia veterinaria"
+                                class="service-img"
+                            >
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-body">
+                            <div class="icon-chip"><i class="fas fa-bone"></i></div>
+                            <h4 class="fw-bold mb-2">Ortopedía</h4>
+                            <p class="text-muted mb-0" style="font-size:0.92rem;">Especialistas en recuperación de movilidad, cirugías óseas, displasias y traumatismos complejos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== ADOPCIÓN ===================== -->
+    <section id="adopcion" class="py-6" style="background:#F1F5F9;">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-label">Dales una Segunda Oportunidad</span>
+                <h2 class="display-5 fw-bold mt-2">Mascotas Esperando un Hogar</h2>
+                <p class="text-muted mt-2 mx-auto" style="max-width:550px;">Conoce a estos maravillosos compañeros que buscan una familia. ¡Tu próximo mejor amigo podría estar aquí!</p>
+                <div class="accent-line"></div>
+            </div>
+            <div class="row g-4">
+                <!-- Rocco -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card adopcion-card h-100">
+                        <div class="adopcion-img-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=600&q=85&fit=crop" 
+                                class="adopcion-img" 
+                                alt="Rocco - Pastor Alemán"
+                            >
+                            <div class="adopcion-overlay"></div>
+                            <span class="pet-badge">🐕 Adoptar</span>
+                            <span class="pet-status-badge">Disponible</span>
+                            <div class="pet-name-over">Rocco</div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <p class="text-primary fw-bold mb-2 small">Pastor Alemán Mix</p>
+                                <div class="d-flex gap-3 mb-3">
+                                    <span class="badge bg-light text-dark fw-normal" style="font-size:0.78rem;"><i class="fas fa-calendar-alt text-primary me-1"></i>2 Años</span>
+                                    <span class="badge bg-light text-dark fw-normal" style="font-size:0.78rem;"><i class="fas fa-heart text-danger me-1"></i>Juguetón</span>
+                                </div>
+                                <p class="text-muted mb-4" style="font-size:0.88rem;">Rocco es leal, inteligente y lleno de energía. Le fascina correr y es ideal para familias activas que aman el aire libre.</p>
+                            </div>
+                            <button class="btn btn-outline-primary rounded-pill w-100 fw-bold adoption-trigger" data-pet="Rocco">Conóceme Más</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Luna -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card adopcion-card h-100">
+                        <div class="adopcion-img-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=85&fit=crop&crop=faces" 
+                                class="adopcion-img" 
+                                alt="Luna - Labrador"
+                            >
+                            <div class="adopcion-overlay"></div>
+                            <span class="pet-badge">🐕 Adoptar</span>
+                            <span class="pet-status-badge">Disponible</span>
+                            <div class="pet-name-over">Luna</div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <p class="text-primary fw-bold mb-2 small">Labrador Retriever</p>
+                                <div class="d-flex gap-3 mb-3">
+                                    <span class="badge bg-light text-dark fw-normal" style="font-size:0.78rem;"><i class="fas fa-calendar-alt text-primary me-1"></i>1 Año</span>
+                                    <span class="badge bg-light text-dark fw-normal" style="font-size:0.78rem;"><i class="fas fa-heart text-danger me-1"></i>Cariñosa</span>
+                                </div>
+                                <p class="text-muted mb-4" style="font-size:0.88rem;">Luna es pura ternura. Se lleva bien con niños y otras mascotas. Está ansiosa por encontrar un hogar con mimos diarios.</p>
+                            </div>
+                            <button class="btn btn-outline-primary rounded-pill w-100 fw-bold adoption-trigger" data-pet="Luna">Conóceme Más</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Toby (gato bonus) -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card adopcion-card h-100">
+                        <div class="adopcion-img-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?w=600&q=85&fit=crop" 
+                                class="adopcion-img" 
+                                alt="Toby - Gato"
+                            >
+                            <div class="adopcion-overlay"></div>
+                            <span class="pet-badge">🐱 Adoptar</span>
+                            <span class="pet-status-badge">Disponible</span>
+                            <div class="pet-name-over">Toby</div>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <p class="text-primary fw-bold mb-2 small">Gato Doméstico Mix</p>
+                                <div class="d-flex gap-3 mb-3">
+                                    <span class="badge bg-light text-dark fw-normal" style="font-size:0.78rem;"><i class="fas fa-calendar-alt text-primary me-1"></i>3 Años</span>
+                                    <span class="badge bg-light text-dark fw-normal" style="font-size:0.78rem;"><i class="fas fa-heart text-danger me-1"></i>Tranquilo</span>
+                                </div>
+                                <p class="text-muted mb-4" style="font-size:0.88rem;">Toby es el compañero de sofá perfecto. Se adapta increíblemente bien a apartamentos tranquilos, ideal para cualquier hogar.</p>
+                            </div>
+                            <button class="btn btn-outline-primary rounded-pill w-100 fw-bold adoption-trigger" data-pet="Toby">Conóceme Más</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="#contacto" class="btn btn-primary btn-lg rounded-pill px-5">Ver Todos los Animales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PLANES ===================== -->
+    <section id="planes" class="py-6 bg-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-label">Tranquilidad para Ti</span>
+                <h2 class="display-5 fw-bold mt-2">Planes de Salud ProPet</h2>
+                <p class="text-muted mt-2">Selecciona la mejor protección para tu consentido.</p>
+                <div class="accent-line"></div>
+            </div>
+            <div class="row g-4 align-items-center justify-content-center">
+                <!-- Plan Cachorro -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card plan-card border-0 shadow-sm h-100">
+                        <div class="card-body p-5 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="plan-icon"><i class="fas fa-paw"></i></div>
+                                <h3 class="fw-bold text-dark mb-0 fs-4">Cachorro</h3>
+                                <h2 class="text-primary my-4 fw-bold">$1,500<span class="text-muted fs-6 fw-normal">/mes</span></h2>
+                                <ul class="list-unstyled mb-4" style="font-size:0.93rem;">
+                                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Todas las vacunas esenciales</li>
+                                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Desparasitación interna/externa</li>
+                                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i>2 Consultas gratis al año</li>
+                                    <li class="mb-3 text-muted text-strike"><i class="fas fa-times text-danger me-2"></i>Limpieza dental profesional</li>
+                                </ul>
+                            </div>
+                            <a href="#contacto" class="btn btn-outline-primary rounded-pill w-100 fw-bold py-2">Elegir Plan</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plan Adulto Plus (featured) -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card plan-card featured border-0 shadow h-100 text-white position-relative overflow-hidden">
+                        <span class="badge bg-warning text-dark position-absolute fw-bold" style="top:18px;right:18px;font-size:0.75rem;padding:6px 14px;border-radius:30px;">★ RECOMENDADO</span>
+                        <div class="card-body p-5 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="plan-icon"><i class="fas fa-star"></i></div>
+                                <h3 class="fw-bold text-white mb-0 fs-4">Adulto Plus</h3>
+                                <h2 class="text-white my-4 fw-bold">$2,500<span class="fs-6 fw-normal" style="opacity:0.7;">/mes</span></h2>
+                                <ul class="list-unstyled mb-4" style="font-size:0.93rem;">
+                                    <li class="mb-3"><i class="fas fa-check text-white me-2"></i>Chequeo anual completo</li>
+                                    <li class="mb-3"><i class="fas fa-check text-white me-2"></i>Limpieza dental profesional</li>
+                                    <li class="mb-3"><i class="fas fa-check text-white me-2"></i>Consultas ilimitadas</li>
+                                    <li class="mb-3"><i class="fas fa-check text-white me-2"></i>10% Descuento en Farmacia</li>
+                                </ul>
+                            </div>
+                            <a href="#contacto" class="btn btn-light rounded-pill w-100 fw-bold py-2 text-primary">Elegir Plan</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plan Senior -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card plan-card border-0 shadow-sm h-100">
+                        <div class="card-body p-5 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="plan-icon"><i class="fas fa-heartbeat"></i></div>
+                                <h3 class="fw-bold text-dark mb-0 fs-4">Senior</h3>
+                                <h2 class="text-primary my-4 fw-bold">$3,000<span class="text-muted fs-6 fw-normal">/mes</span></h2>
+                                <ul class="list-unstyled mb-4" style="font-size:0.93rem;">
+                                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Análisis geriátrico completo</li>
+                                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Sesiones de Fisioterapia</li>
+                                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Monitoreo cardíaco dinámico</li>
+                                    <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Consultas prioritarias 24/7</li>
+                                </ul>
+                            </div>
+                            <a href="#contacto" class="btn btn-outline-primary rounded-pill w-100 fw-bold py-2">Elegir Plan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="py-6" style="background:#F1F5F9;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="text-center mb-5">
+                        <span class="section-label">¿Dudas?</span>
+                        <h2 class="display-5 fw-bold mt-2">Preguntas Frecuentes</h2>
+                        <div class="accent-line"></div>
+                    </div>
+                    <div class="accordion accordion-flush shadow-sm border rounded-4 bg-white overflow-hidden" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                                    ¿Atienden emergencias durante la noche?
+                                </button>
+                            </h2>
+                            <div id="q1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    ¡Sí! Contamos con personal veterinario presencial las 24 horas del día, los 365 días del año. Tu mascota nunca estará sola en una situación crítica.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                                    ¿Tengo que agendar cita para Peluquería y Estética?
+                                </button>
+                            </h2>
+                            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Recomendamos programar con al menos 48 horas de antelación, especialmente durante fines de semana que son más concurridos en nuestro salón.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                                    ¿Cuál es el proceso para una adopción?
+                                </button>
+                            </h2>
+                            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Es simple: 1) Elige el animal que te interese, 2) Llena el formulario de contacto o escríbenos por WhatsApp, 3) Agendamos una entrevista para conocer tu estilo de vida y garantizar un hogar seguro.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section id="contacto" class="py-6 bg-white">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <span class="section-label">Estemos Cerca</span>
+                    <h2 class="fw-bold display-5 mt-2 mb-4">Contáctanos</h2>
+                    <p class="text-muted mb-4">Agenda una cita en línea, haznos tus preguntas sobre adopciones o ven a visitarnos en nuestras instalaciones.</p>
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="contact-icon-wrap me-3"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Dirección</h6>
+                            <small class="text-muted">Av. Churchill #105, Santo Domingo, RD</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="contact-icon-wrap me-3"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Teléfono</h6>
+                            <small class="text-muted">+1 (829) 602-3577</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="contact-icon-wrap me-3"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Correo Electrónico</h6>
+                            <small class="text-muted">contacto@propet.do</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="card border-0 shadow-sm p-4 rounded-4">
+                        <h4 class="fw-bold mb-4 text-center">Agenda tu Cita o Solicita Adopción</h4>
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">Nombre Completo</label>
+                                    <input type="text" class="form-control" placeholder="Tu Nombre" required id="formName">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">Número Celular</label>
+                                    <input type="tel" class="form-control" placeholder="Tu Teléfono" required id="formPhone">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted">Tipo de Solicitud</label>
+                                    <select class="form-select" required id="formType">
+                                        <option value="Cita Online">Agendar Cita Médica 🐾</option>
+                                        <option value="Adopción Rocco">Interés de Adopción - Rocco</option>
+                                        <option value="Adopción Luna">Interés de Adopción - Luna</option>
+                                        <option value="Adopción Toby">Interés de Adopción - Toby</option>
+                                        <option value="Consulta">Consulta General</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted">Mensaje / Notas</label>
+                                    <textarea class="form-control" rows="4" placeholder="Compártenos de tu amiguito o tus inquietudes..." required id="formMessage"></textarea>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <button type="submit" class="btn btn-primary rounded-pill w-100 py-3 fw-bold">Enviar Solicitud</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer-dark py-6 text-white">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-md-4 text-center text-md-start" data-aos="fade-up">
+                    <h2 class="fw-bold mb-3 text-white d-flex align-items-center justify-content-center justify-content-md-start gap-2">🐾 ProPet</h2>
+                    <p class="text-muted">Cuidando la salud y felicidad de los que más amamos desde 2014. Tecnología avanzada al servicio de tus mascotas.</p>
+                </div>
+                <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <h5 class="fw-bold mb-4">Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#inicio" class="text-muted hover-link">Inicio</a></li>
+                        <li class="mb-2"><a href="#servicios" class="text-muted hover-link">Servicios de Salud</a></li>
+                        <li class="mb-2"><a href="#adopcion" class="text-muted hover-link">Mascotas en Adopción</a></li>
+                        <li class="mb-2"><a href="#planes" class="text-muted hover-link">Planes Anuales</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center text-md-end" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="fw-bold mb-4">Síguenos</h5>
+                    <div class="d-flex gap-2 justify-content-center justify-content-md-end mb-4">
+                        <a href="#" class="social-item"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-item"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com" target="_blank" class="social-item"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <p class="text-muted small mb-0">© 2026 ProPet Veterinaria.<br>Hecho con ❤️ para las mascotas.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Confirmación -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-primary text-white border-0 py-3 rounded-top-4">
+                    <h5 class="modal-title fw-bold">¡Solicitud Registrada! 🎉</h5>
+                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <i class="fas fa-check-circle text-success mb-3" style="font-size:3rem;"></i>
+                    <h4 class="fw-bold mb-2" id="buyerName">¡Gracias!</h4>
+                    <p class="text-muted" id="confirmationDesc">Hemos recibido tu solicitud. Nos pondremos en contacto contigo en breve.</p>
+                </div>
+                <div class="modal-footer border-0 pb-4 justify-content-center">
+                    <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // AOS
+            AOS.init({ duration: 750, once: true, offset: 80 });
+
+            // Counters
+            const counters = document.querySelectorAll('.counter');
+            const runCounters = () => {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const updateCount = () => {
+                        const count = +counter.innerText.replace(/,/g, '');
+                        const increment = Math.ceil(target / 200);
+                        if (count < target) {
+                            counter.innerText = count + increment;
+                            setTimeout(updateCount, 15);
+                        } else {
+                            counter.innerText = target.toLocaleString();
+                        }
+                    };
+                    updateCount();
+                });
+            };
+
+            const statsSection = document.querySelector('.stats-bar');
+            if (statsSection && 'IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) { runCounters(); obs.unobserve(e.target); }
+                    });
+                }, { threshold: 0.3 });
+                obs.observe(statsSection);
+            } else { runCounters(); }
+
+            // Adoption triggers
+            document.querySelectorAll('.adoption-trigger').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const petName = e.target.getAttribute('data-pet');
+                    const select = document.getElementById('formType');
+                    if (select) {
+                        const opt = Array.from(select.options).find(o => o.value === `Adopción ${petName}`);
+                        select.value = opt ? opt.value : 'Cita Online';
+                    }
+                    document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+                    const card = document.querySelector('#contacto .card');
+                    if (card) {
+                        card.style.boxShadow = '0 0 0 3px #2563EB';
+                        setTimeout(() => card.style.boxShadow = '', 1500);
+                    }
+                });
+            });
+
+            // Contact form
+            const form = document.getElementById('contactForm');
+            if (form) {
+                form.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const name = document.getElementById('formName').value;
+                    const phone = document.getElementById('formPhone').value;
+                    const type = document.getElementById('formType').value;
+                    const nameEl = document.getElementById('buyerName');
+                    const descEl = document.getElementById('confirmationDesc');
+                    if (nameEl) nameEl.innerText = `¡Gracias, ${name}!`;
+                    if (descEl) {
+                        descEl.innerText = type.startsWith('Adopción')
+                            ? `Hemos registrado tu interés en adoptar a ${type.replace('Adopción ', '')}. Un especialista te contactará en 24 horas.`
+                            : `Tu solicitud de "${type}" fue recibida. Te llamaremos al ${phone} para confirmar.`;
+                    }
+                    const modalEl = document.getElementById('confirmModal');
+                    if (modalEl) new bootstrap.Modal(modalEl).show();
+                    form.reset();
+                });
+            }
+
+            // Scroll spy
+            const sections = document.querySelectorAll('section, header');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(s => {
+                    if (window.scrollY + 100 >= s.offsetTop) current = s.getAttribute('id');
+                });
+                navLinks.forEach(l => {
+                    l.classList.remove('active');
+                    if (l.getAttribute('href') === `#${current}`) l.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
